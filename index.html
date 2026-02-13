@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffb7c5;
+            font-family: 'Comic Sans MS', 'cursive', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Responsive Decorative Elements */
+        .decor { 
+            position: absolute; 
+            pointer-events: none; 
+            opacity: 0.8;
+        }
+        
+        .hearts-left { top: 0; left: 2%; width: 15vw; max-width: 80px; }
+        .calendar { top: 5%; right: 5%; width: 18vw; max-width: 100px; transform: rotate(10deg); }
+        .plane { bottom: 10%; left: 5%; width: 20vw; max-width: 120px; }
+        .chocolates { bottom: 5%; right: 5%; width: 20vw; max-width: 120px; }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            width: 90%;
+            max-width: 600px;
+            padding: 20px;
+        }
+
+        #main-media {
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .invitation-text {
+            color: #e63946;
+            font-size: clamp(1.5rem, 8vw, 2.5rem); /* Scales based on screen size */
+            margin: 10px 0;
+            line-height: 1.2;
+        }
+
+        .btn-group {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap; /* Wraps buttons on very small screens */
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: clamp(0.9rem, 4vw, 1.1rem);
+            font-weight: bold;
+            text-transform: uppercase;
+            border: 2px solid #590d22;
+            border-radius: 50px;
+            cursor: pointer;
+            background-color: #f28482;
+            color: #2b2d42;
+            transition: transform 0.2s, background-color 0.2s;
+            flex: 1; /* Makes buttons equal width */
+            max-width: 200px;
+            min-width: 160px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background-color: #ff9a98;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 480px) {
+            .decor { opacity: 0.5; } /* Fade decor so text is readable on tiny screens */
+            .invitation-text { margin-bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <img src="https://cdn-icons-png.flaticon.com/512/3208/3208707.png" class="decor hearts-left">
+    <img src="https://cdn-icons-png.flaticon.com/512/3652/3652263.png" class="decor calendar">
+    <img src="https://cdn-icons-png.flaticon.com/512/2913/2913450.png" class="decor plane">
+    <img src="https://cdn-icons-png.flaticon.com/512/3050/3050158.png" class="decor chocolates">
+
+    <div class="container">
+        <img src="https://cdn-icons-png.flaticon.com/512/4775/4775416.png" id="main-media" alt="Rose">
+
+        <div id="text-container">
+            <h1 class="invitation-text">Hey there,</h1>
+            <h1 class="invitation-text">Will you be my Valentine?</h1>
+        </div>
+
+        <div class="btn-group" id="buttons">
+            <button class="btn" onclick="handleResponse('yes')">YES OF COURSE</button>
+            <button class="btn" onclick="handleResponse('no')">NO THANK YOU</button>
+        </div>
+    </div>
+
+    <script>
+        function handleResponse(choice) {
+            const media = document.getElementById('main-media');
+            const textContainer = document.getElementById('text-container');
+            const buttons = document.getElementById('buttons');
+
+            if (choice === 'yes') {
+                media.src = "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExbzNlam9lejEyajhtMDdkaGlnZTV2dmFycG5hOWRyejRzZHc0NXF0eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/wvYNSqBAMDVx8CEYkt/giphy.gif";
+                textContainer.innerHTML = "<h1 class='invitation-text'>Yay! See you on the 14th! ❤️</h1>";
+            } else {
+                media.src = "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaG5keWwybmhlMmRjaDgwYnE3cmR4eTJtNm5ya3ZpYTY0czhvYmFpdyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/bcqAMUTUHoLDy/giphy.gif";
+                textContainer.innerHTML = "<h1 class='invitation-text'>Oh... okay. 😿</h1>";
+            }
+
+            buttons.classList.add('hidden');
+            media.style.maxWidth = "350px"; /* Slightly larger for the GIF result */
+        }
+    </script>
+
+</body>
+</html>
